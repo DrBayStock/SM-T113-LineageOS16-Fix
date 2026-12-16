@@ -15,6 +15,9 @@ DOSYALAR
        Tek başına bu tablette sorunlu çalışır (kamera, Wi-Fi, kilit ekranında dokunmatik...).
   B2-DUZELTME(FIX)-T113-LOS16-FixPack-20261117.zip
        DÜZELTME: B1'in ÜZERİNE kurulan düzeltme paketi. B1'i temiz hâle getirir.
+  C-BEYAZ-EKRAN-FIX(WHITE-SCREEN-FIX)-T113-LOS16-20261216.zip
+       BEYAZ EKRAN YAMASI (16.12.2026): A'nın veya B1+B2'nin ÜZERİNE en son kurulur.
+       Zaten kurulu bir sisteme silme yapmadan da kurulabilir.
   BENIOKU.txt    - bu dosya
   README.txt     - İngilizce açıklama
 
@@ -25,14 +28,16 @@ KURULUM (TWRP)
 
   SEÇENEK A - Temiz ROM (en kolayı)
     1. Install: A-TEMIZ(CLEAN)-lineage-16.0-20260901-UNOFFICIAL-goyavewifi-T113FIX-20261117.zip
-    2. İsteğe bağlı: GApps (ARM, Android 9.0, pico/nano önerilir)
-    3. Reboot System.
+    2. Install: C-BEYAZ-EKRAN-FIX(WHITE-SCREEN-FIX)-T113-LOS16-20261216.zip
+    3. İsteğe bağlı: GApps (ARM, Android 9.0, pico/nano önerilir)
+    4. Reboot System.
 
   SEÇENEK B - Bozuk orijinal + düzeltme
     1. Install: B1-ORIJINAL-BOZUK(ORIGINAL-BROKEN)-lineage-16.0-20260901-UNOFFICIAL-goyavewifi.zip
     2. Install: B2-DUZELTME(FIX)-T113-LOS16-FixPack-20261117.zip
-    3. İsteğe bağlı: GApps (ARM, Android 9.0, pico/nano önerilir)
-    4. Reboot System.
+    3. Install: C-BEYAZ-EKRAN-FIX(WHITE-SCREEN-FIX)-T113-LOS16-20261216.zip
+    4. İsteğe bağlı: GApps (ARM, Android 9.0, pico/nano önerilir)
+    5. Reboot System.
     (B2, zaten kurulu bir B1 sisteminin üzerine silmeden de kurulabilir.)
 
   - İlk açılış biraz uzun sürer (384 MB takas dosyası oluşturulur, ~25 sn).
@@ -69,6 +74,14 @@ DÜZELTİLEN SORUNLAR
    - "Ortam ekranı" ilk açılışta kapatılır: bu tablette ekran kapanınca tamamen
      kapanmıyor, düşük ışıkta açık kalıp pil harcıyordu.
      (İsteyen Ayarlar > Ekran'dan geri açabilir.)
+   - BEYAZ EKRAN (yeni, 16.12.2026): Tablet ekranı kapalı olarak uzun süre (yaklaşık
+     1 saat) boşta kalınca ekran kendiliğinden bembeyaz oluyor, ancak yeniden başlatınca
+     düzeliyordu. Sebep: v1.0 ortam ekranının yalnızca bir ayarını (doze_enabled)
+     kapatıyordu; "kaldırınca/çift dokununca uyan" ayarları açık kaldığı için ekran
+     kapanınca panel açık tutuluyor, görüntü gelmeyen LCD panel de beyazlıyordu.
+     C-BEYAZ-EKRAN-FIX bütün ortam ekranı ayarlarını her açılışta kapatır
+     (/system/bin/t113_doze.sh + /system/etc/init/t113_doze.rc).
+     Kaldırmak için bu iki dosyayı silmek yeterlidir.
 
   Otomatik döndürme
    - İvmeölçer yönü düzeltildi; tablet çevrilince ekran doğru döner.

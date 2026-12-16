@@ -15,6 +15,9 @@ FILES
        On its own it has problems on this tablet (camera, Wi-Fi, lock-screen touch...).
   B2-DUZELTME(FIX)-T113-LOS16-FixPack-20261117.zip
        FIX: Fix pack flashed ON TOP OF B1. Turns B1 into the clean version.
+  C-BEYAZ-EKRAN-FIX(WHITE-SCREEN-FIX)-T113-LOS16-20261216.zip
+       WHITE-SCREEN PATCH (2026-12-16): flash LAST, on top of A or B1+B2.
+       Can also be flashed over an existing install without wiping.
   README.txt     - this file
   BENIOKU.txt    - Turkish description
 
@@ -25,14 +28,16 @@ INSTALLATION (TWRP)
 
   OPTION A - Clean ROM (easiest)
     1. Install: A-TEMIZ(CLEAN)-lineage-16.0-20260901-UNOFFICIAL-goyavewifi-T113FIX-20261117.zip
-    2. Optional: GApps (ARM, Android 9.0, pico/nano recommended)
-    3. Reboot System.
+    2. Install: C-BEYAZ-EKRAN-FIX(WHITE-SCREEN-FIX)-T113-LOS16-20261216.zip
+    3. Optional: GApps (ARM, Android 9.0, pico/nano recommended)
+    4. Reboot System.
 
   OPTION B - Broken original + fix
     1. Install: B1-ORIJINAL-BOZUK(ORIGINAL-BROKEN)-lineage-16.0-20260901-UNOFFICIAL-goyavewifi.zip
     2. Install: B2-DUZELTME(FIX)-T113-LOS16-FixPack-20261117.zip
-    3. Optional: GApps (ARM, Android 9.0, pico/nano recommended)
-    4. Reboot System.
+    3. Install: C-BEYAZ-EKRAN-FIX(WHITE-SCREEN-FIX)-T113-LOS16-20261216.zip
+    4. Optional: GApps (ARM, Android 9.0, pico/nano recommended)
+    5. Reboot System.
     (B2 can also be flashed over an existing B1 install without wiping.)
 
   - First boot takes a little longer (a 384 MB swap file is created, ~25 s).
@@ -72,6 +77,14 @@ FIXED ISSUES
    - "Ambient display" is turned off on first boot: on this tablet the screen did not
      switch off fully but stayed lit at low brightness, draining the battery.
      (It can be turned back on in Settings > Display.)
+   - WHITE SCREEN (new, 2026-12-16): After the tablet sat idle with the screen off for
+     a long time (about 1 hour), the screen turned completely white by itself and only
+     a reboot helped. Cause: v1.0 turned off only one ambient display setting
+     (doze_enabled); the "lift to wake" / "double-tap" ones stayed on, so the panel was
+     kept powered when the screen went off and the LCD, receiving no image, faded to white.
+     C-BEYAZ-EKRAN-FIX turns off every ambient display setting on each boot
+     (/system/bin/t113_doze.sh + /system/etc/init/t113_doze.rc).
+     To remove it, delete those two files.
 
   Auto-rotate
    - Accelerometer orientation fixed; the screen rotates correctly.

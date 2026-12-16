@@ -19,6 +19,7 @@ Bu depo, `lineage-16.0-20260901-UNOFFICIAL-goyavewifi` ROM'u için düzeltmeler 
 | `A-TEMIZ(CLEAN)-...-T113FIX-20261117.zip` | **Temiz:** bütün düzeltmeleri hazır eklenmiş tam ROM. Tek başına kurulur. |
 | `B1-ORIJINAL-BOZUK(ORIGINAL-BROKEN)-...zip` | **Bozuk:** orijinal, değiştirilmemiş ROM. |
 | `B2-DUZELTME(FIX)-T113-LOS16-FixPack-20261117.zip` | **Düzeltme:** B1'in üzerine kurulan yama (10 MB). |
+| `C-BEYAZ-EKRAN-FIX(WHITE-SCREEN-FIX)-T113-LOS16-20261216.zip` | **Beyaz ekran yaması (16.12.2026):** A'nın veya B1+B2'nin üzerine en son kurulur (3 KB). |
 
 A ile "B1 + B2" aynı sonucu verir.
 
@@ -26,8 +27,10 @@ A ile "B1 + B2" aynı sonucu verir.
 
 Önce: **Wipe > Advanced Wipe** → System, Data, Cache, Dalvik
 
-- **Seçenek A:** `A-TEMIZ` → (isteğe bağlı GApps) → Reboot
-- **Seçenek B:** `B1-ORIJINAL-BOZUK` → `B2-DUZELTME` → (isteğe bağlı GApps) → Reboot
+- **Seçenek A:** `A-TEMIZ` → `C-BEYAZ-EKRAN-FIX` → (isteğe bağlı GApps) → Reboot
+- **Seçenek B:** `B1-ORIJINAL-BOZUK` → `B2-DUZELTME` → `C-BEYAZ-EKRAN-FIX` → (isteğe bağlı GApps) → Reboot
+
+Zaten kurulu bir sisteme `C-BEYAZ-EKRAN-FIX` silme yapmadan, tek başına da kurulabilir.
 
 GApps: ARM, Android 9.0, pico/nano önerilir. TWRP'de "Zip signature verification" kapalı olmalı. İlk açılış ~25 sn uzun sürer.
 
@@ -37,6 +40,7 @@ GApps: ARM, Android 9.0, pico/nano önerilir. TWRP'de "Zip signature verificatio
 - **Wi-Fi:** temiz kurulumda açılmama sorunu giderildi; TV'ye ekran yansıtma (Miracast) etkin — görüntü ve ses TV'ye gider.
 - **Dokunmatik:** doğru yere basar; ekran kapanıp açılınca kilit ekranında donması giderildi.
 - **Ekran:** donma ve grafik çökmesi giderildi; kilit ekranı da döner; ortam ekranı (pil harcıyordu) kapatıldı.
+- **Beyaz ekran (yeni, 16.12.2026):** tablet ekranı kapalı olarak uzun süre (yaklaşık 1 saat) boşta kalınca ekranın kendiliğinden bembeyaz olması ve yeniden başlatmak gerekmesi giderildi. Sebep: v1.0 ortam ekranının yalnızca bir ayarını kapatıyordu; diğerleri açık kaldığı için ekran kapanınca panel açık tutuluyor, görüntü gelmeyen panel de beyazlıyordu. `C-BEYAZ-EKRAN-FIX` bütün ortam ekranı ayarlarını her açılışta kapatır.
 - **Geliştiriciler için:** adb / USB hata ayıklama düzgün çalışır; tablet **Android Studio** ile uygulama geliştirme ve test cihazı olarak sorunsuz kullanılabilir.
 - **Diğer:** otomatik döndürme, Bluetooth, derin uyku/pil, 384 MB takas, ortak depolamaya yazma, kapalı şarj ekranı.
 
@@ -57,6 +61,7 @@ This repository contains fixes for the `lineage-16.0-20260901-UNOFFICIAL-goyavew
 | `A-TEMIZ(CLEAN)-...-T113FIX-20261117.zip` | **Clean:** full ROM with all fixes built in. Install it on its own. |
 | `B1-ORIJINAL-BOZUK(ORIGINAL-BROKEN)-...zip` | **Broken:** the original, unmodified ROM. |
 | `B2-DUZELTME(FIX)-T113-LOS16-FixPack-20261117.zip` | **Fix:** patch flashed on top of B1 (10 MB). |
+| `C-BEYAZ-EKRAN-FIX(WHITE-SCREEN-FIX)-T113-LOS16-20261216.zip` | **White-screen patch (2026-12-16):** flash last, on top of A or B1+B2 (3 KB). |
 
 A and "B1 + B2" give the same result.
 
@@ -64,8 +69,10 @@ A and "B1 + B2" give the same result.
 
 First: **Wipe > Advanced Wipe** → System, Data, Cache, Dalvik
 
-- **Option A:** `A-TEMIZ` → (optional GApps) → Reboot
-- **Option B:** `B1-ORIJINAL-BOZUK` → `B2-DUZELTME` → (optional GApps) → Reboot
+- **Option A:** `A-TEMIZ` → `C-BEYAZ-EKRAN-FIX` → (optional GApps) → Reboot
+- **Option B:** `B1-ORIJINAL-BOZUK` → `B2-DUZELTME` → `C-BEYAZ-EKRAN-FIX` → (optional GApps) → Reboot
+
+`C-BEYAZ-EKRAN-FIX` can also be flashed on its own over an existing install, without wiping.
 
 GApps: ARM, Android 9.0, pico/nano recommended. "Zip signature verification" must be off in TWRP. First boot takes ~25 s longer.
 
@@ -75,6 +82,7 @@ GApps: ARM, Android 9.0, pico/nano recommended. "Zip signature verification" mus
 - **Wi-Fi:** fixed Wi-Fi not turning on after a clean install; screen casting to a TV (Miracast) enabled — both video and audio go to the TV.
 - **Touchscreen:** touches land in the right place; fixed freezing on the lock screen after screen off/on.
 - **Display:** fixed freezes and graphics crash; lock screen rotates; ambient display (was draining battery) turned off.
+- **White screen (new, 2026-12-16):** fixed the screen turning completely white by itself after the tablet sat idle with the screen off for a long time (about 1 hour), which needed a reboot. Cause: v1.0 turned off only one ambient display setting; the others stayed on, so the panel was kept powered when the screen went off and, receiving no image, faded to white. `C-BEYAZ-EKRAN-FIX` turns off every ambient display setting on each boot.
 - **For developers:** adb / USB debugging works properly; the tablet can be used without problems as a development and test device with **Android Studio**.
 - **Other:** auto-rotate, Bluetooth, deep sleep/battery, 384 MB swap, shared storage write access, off-mode charging screen.
 
