@@ -16,7 +16,7 @@ FILES
   B2-DUZELTME(FIX)-T113-LOS16-FixPack-20261117.zip
        FIX: Fix pack flashed ON TOP OF B1. Turns B1 into the clean version.
   C-BEYAZ-EKRAN-FIX(WHITE-SCREEN-FIX)-T113-LOS16-20261216.zip
-       WHITE-SCREEN PATCH (2026-12-16): flash LAST, on top of A or B1+B2.
+       WHITE-SCREEN PATCH (2026-12-16, Wednesday): flash LAST, on top of A or B1+B2.
        Can also be flashed over an existing install without wiping.
   README.txt     - this file
   BENIOKU.txt    - Turkish description
@@ -77,13 +77,13 @@ FIXED ISSUES
    - "Ambient display" is turned off on first boot: on this tablet the screen did not
      switch off fully but stayed lit at low brightness, draining the battery.
      (It can be turned back on in Settings > Display.)
-   - WHITE SCREEN (new, 2026-12-16): After the tablet sat idle with the screen off for
-     a long time (about 1 hour), the screen turned completely white by itself and only
-     a reboot helped. Cause: v1.0 turned off only one ambient display setting
-     (doze_enabled); the "lift to wake" / "double-tap" ones stayed on, so the panel was
-     kept powered when the screen went off and the LCD, receiving no image, faded to white.
-     C-BEYAZ-EKRAN-FIX turns off every ambient display setting on each boot
-     (/system/bin/t113_doze.sh + /system/etc/init/t113_doze.rc).
+   - WHITE SCREEN (new, 2026-12-16, Wednesday): After the tablet sat idle with the
+     screen off for a long time (about 1 hour), the screen turned completely white by
+     itself and only a reboot helped. Cause: v1.0 turned off only one ambient display
+     setting (doze_enabled); the "lift to wake" / "double-tap" ones stayed on, so the
+     panel was kept powered when the screen went off and the LCD, receiving no image,
+     faded to white. C-BEYAZ-EKRAN-FIX turns off every ambient display setting on each
+     boot (/system/bin/t113_doze.sh + /system/etc/init/t113_doze.rc).
      To remove it, delete those two files.
 
   Auto-rotate
@@ -118,5 +118,19 @@ KNOWN LIMITATIONS
   - If your router pings connected devices frequently (some "smart" routers do so
     every 15 s), the tablet wakes up more often; this cannot be blocked on the tablet.
   - The Wi-Fi radio listens to every beacon while asleep (old driver limitation).
+
+IMPORTANT NOTE (2026-12-16, Wednesday)
+  The v1.0 packages (A-TEMIZ and B1 + B2) have ONE ISSUE that showed up later:
+  after the tablet sits idle with the screen off for a long time (about 1 hour),
+  the screen turns completely white by itself and needs a reboot. It did not
+  appear in the first tests; it only showed up with longer use.
+
+  Apart from this, EVERYTHING LISTED ABOVE WORKS FULLY; this is the tablet's only
+  known issue.
+
+  FIX: after installing A or B1 + B2, flash this file in TWRP:
+    C-BEYAZ-EKRAN-FIX(WHITE-SCREEN-FIX)-T113-LOS16-20261216.zip
+  It can also be flashed over an existing install without wiping. Once this patch
+  is installed, the issue is solved.
 
 Use at your own risk. Making a backup before installing is recommended.
