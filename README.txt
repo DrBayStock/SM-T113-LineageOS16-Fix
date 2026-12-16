@@ -20,7 +20,8 @@ FILES
   D-UYKU-DONGUSU-FIX(SLEEP-LOOP-FIX)-T113-LOS16-20261216.zip
        SLEEP-LOOP PATCH (2026-12-16, Wednesday): flash AFTER C.
   D-UYKU-DONGUSU-FIX-KALDIR(UNINSTALL)-T113-LOS16-20261216.zip
-       Removes the D patch (restores the original file).
+       Optional: for anyone who wants to remove the D patch (restores the
+       original file).
        C and D can also be flashed over an existing install without wiping.
   README.txt     - this file
   BENIOKU.txt    - Turkish description
@@ -141,7 +142,7 @@ IMPORTANT NOTE (2026-12-16, Wednesday)
      and the screen turns on faster. In a measurement (screen off, Wi-Fi on,
      unplugged, ~2 hours) the time the CPU stayed awake dropped from 32% to 28%;
      no measurable difference in battery drain was seen.
-     To undo it: D-UYKU-DONGUSU-FIX-KALDIR(UNINSTALL)-T113-LOS16-20261216.zip
+     Optional, for anyone who wants to remove the patch: D-UYKU-DONGUSU-FIX-KALDIR(UNINSTALL)-T113-LOS16-20261216.zip
 
   Apart from these two issues, EVERYTHING LISTED ABOVE WORKS FULLY.
 

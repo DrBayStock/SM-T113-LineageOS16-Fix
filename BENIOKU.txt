@@ -20,7 +20,8 @@ DOSYALAR
   D-UYKU-DONGUSU-FIX(SLEEP-LOOP-FIX)-T113-LOS16-20261216.zip
        UYKU DÖNGÜSÜ YAMASI (16.12.2026, Çarşamba): C'den SONRA kurulur.
   D-UYKU-DONGUSU-FIX-KALDIR(UNINSTALL)-T113-LOS16-20261216.zip
-       D yamasını kaldırır (orijinal dosyayı geri yükler).
+       İsteğe bağlı: D yamasını kaldırmak isteyenler için (orijinal dosyayı
+       geri yükler).
        C ve D zaten kurulu bir sisteme silme yapmadan da kurulabilir.
   BENIOKU.txt    - bu dosya
   README.txt     - İngilizce açıklama
@@ -137,7 +138,7 @@ BİLİNEN SINIRLAR
      daha hızlı açılır. Ölçümde (ekran kapalı, Wi-Fi açık, şarjsız ~2 saat)
      işlemcinin uyanık kaldığı süre %32'den %28'e düştü; pil tüketiminde
      ölçülebilir bir fark görülmedi.
-     Geri almak için: D-UYKU-DONGUSU-FIX-KALDIR(UNINSTALL)-T113-LOS16-20261216.zip
+     İsteğe bağlı, yamayı kaldırmak isteyenler için: D-UYKU-DONGUSU-FIX-KALDIR(UNINSTALL)-T113-LOS16-20261216.zip
 
   Bu iki konu dışında yukarıda listelenen HER ŞEY TAM OLARAK ÇALIŞIYOR.
 

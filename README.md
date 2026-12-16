@@ -21,7 +21,7 @@ Bu depo, `lineage-16.0-20260901-UNOFFICIAL-goyavewifi` ROM'u için düzeltmeler 
 | `B2-DUZELTME(FIX)-T113-LOS16-FixPack-20261117.zip` | **Düzeltme:** B1'in üzerine kurulan yama (10 MB). |
 | `C-BEYAZ-EKRAN-FIX(WHITE-SCREEN-FIX)-T113-LOS16-20261216.zip` | **Beyaz ekran yaması (16.12.2026, Çarşamba):** A'nın veya B1+B2'nin üzerine kurulur (3 KB). |
 | `D-UYKU-DONGUSU-FIX(SLEEP-LOOP-FIX)-T113-LOS16-20261216.zip` | **Uyku döngüsü yaması (16.12.2026, Çarşamba):** C'den sonra kurulur (6 KB). |
-| `D-UYKU-DONGUSU-FIX-KALDIR(UNINSTALL)-T113-LOS16-20261216.zip` | D yamasını kaldırır (orijinal dosyayı geri yükler). |
+| `D-UYKU-DONGUSU-FIX-KALDIR(UNINSTALL)-T113-LOS16-20261216.zip` | İsteğe bağlı: D yamasını kaldırmak isteyenler için (orijinal dosyayı geri yükler). |
 
 A ile "B1 + B2" aynı sonucu verir.
 
@@ -55,7 +55,7 @@ Ayrıntılar: [BENIOKU.txt](BENIOKU.txt)
 v1.0 paketlerinde (**A-TEMIZ** ve **B1 + B2**) sonradan ortaya çıkan **iki konu** var. İkisi de ilk testlerde görülmedi, daha uzun kullanımda fark edildi:
 
 1. **Beyaz ekran:** Tablet ekranı kapalı olarak uzun süre (yaklaşık 1 saat) boşta kalınca ekran kendiliğinden bembeyaz oluyor ve yeniden başlatmak gerekiyor. → Çözüm: `C-BEYAZ-EKRAN-FIX(WHITE-SCREEN-FIX)-T113-LOS16-20261216.zip`
-2. **Uyku döngüsü:** Ekran kapalıyken Android arka planda saniyede 10 kez gereksiz uyku isteği gönderiyor; bu, işlemciyi boşa çalıştırıyor ve ekranın açılmasını geciktiriyor. → Çözüm: `D-UYKU-DONGUSU-FIX(SLEEP-LOOP-FIX)-T113-LOS16-20261216.zip`. Bu yama ile uyku isteği ekran kapanırken yalnızca bir kez gönderilir ve ekran daha hızlı açılır. Ölçümde (ekran kapalı, Wi-Fi açık, şarjsız ~2 saat) işlemcinin uyanık kaldığı süre %32'den %28'e düştü; pil tüketiminde ölçülebilir bir fark görülmedi. Geri almak için `D-UYKU-DONGUSU-FIX-KALDIR(UNINSTALL)-T113-LOS16-20261216.zip` kurulabilir.
+2. **Uyku döngüsü:** Ekran kapalıyken Android arka planda saniyede 10 kez gereksiz uyku isteği gönderiyor; bu, işlemciyi boşa çalıştırıyor ve ekranın açılmasını geciktiriyor. → Çözüm: `D-UYKU-DONGUSU-FIX(SLEEP-LOOP-FIX)-T113-LOS16-20261216.zip`. Bu yama ile uyku isteği ekran kapanırken yalnızca bir kez gönderilir ve ekran daha hızlı açılır. Ölçümde (ekran kapalı, Wi-Fi açık, şarjsız ~2 saat) işlemcinin uyanık kaldığı süre %32'den %28'e düştü; pil tüketiminde ölçülebilir bir fark görülmedi. İsteğe bağlı olarak, yamayı kaldırmak isteyenler `D-UYKU-DONGUSU-FIX-KALDIR(UNINSTALL)-T113-LOS16-20261216.zip` dosyasını kurabilir.
 
 Bu iki konu dışında yukarıda listelenen **her şey tam olarak çalışıyor**.
 
@@ -76,7 +76,7 @@ This repository contains fixes for the `lineage-16.0-20260901-UNOFFICIAL-goyavew
 | `B2-DUZELTME(FIX)-T113-LOS16-FixPack-20261117.zip` | **Fix:** patch flashed on top of B1 (10 MB). |
 | `C-BEYAZ-EKRAN-FIX(WHITE-SCREEN-FIX)-T113-LOS16-20261216.zip` | **White-screen patch (2026-12-16, Wednesday):** flash on top of A or B1+B2 (3 KB). |
 | `D-UYKU-DONGUSU-FIX(SLEEP-LOOP-FIX)-T113-LOS16-20261216.zip` | **Sleep-loop patch (2026-12-16, Wednesday):** flash after C (6 KB). |
-| `D-UYKU-DONGUSU-FIX-KALDIR(UNINSTALL)-T113-LOS16-20261216.zip` | Removes the D patch (restores the original file). |
+| `D-UYKU-DONGUSU-FIX-KALDIR(UNINSTALL)-T113-LOS16-20261216.zip` | Optional: for anyone who wants to remove the D patch (restores the original file). |
 
 A and "B1 + B2" give the same result.
 
@@ -110,7 +110,7 @@ Details: [README.txt](README.txt)
 The v1.0 packages (**A-TEMIZ** and **B1 + B2**) have **two issues** that showed up later. Neither appeared in the first tests; both were noticed with longer use:
 
 1. **White screen:** after the tablet sits idle with the screen off for a long time (about 1 hour), the screen turns completely white by itself and needs a reboot. → Fix: `C-BEYAZ-EKRAN-FIX(WHITE-SCREEN-FIX)-T113-LOS16-20261216.zip`
-2. **Sleep loop:** while the screen is off, Android sends an unnecessary sleep request 10 times per second in the background; this keeps the CPU busy for nothing and delays the screen turning on. → Fix: `D-UYKU-DONGUSU-FIX(SLEEP-LOOP-FIX)-T113-LOS16-20261216.zip`. With this patch the sleep request is sent only once when the screen turns off, and the screen turns on faster. In a measurement (screen off, Wi-Fi on, unplugged, ~2 hours) the time the CPU stayed awake dropped from 32% to 28%; no measurable difference in battery drain was seen. To undo it, flash `D-UYKU-DONGUSU-FIX-KALDIR(UNINSTALL)-T113-LOS16-20261216.zip`.
+2. **Sleep loop:** while the screen is off, Android sends an unnecessary sleep request 10 times per second in the background; this keeps the CPU busy for nothing and delays the screen turning on. → Fix: `D-UYKU-DONGUSU-FIX(SLEEP-LOOP-FIX)-T113-LOS16-20261216.zip`. With this patch the sleep request is sent only once when the screen turns off, and the screen turns on faster. In a measurement (screen off, Wi-Fi on, unplugged, ~2 hours) the time the CPU stayed awake dropped from 32% to 28%; no measurable difference in battery drain was seen. Optionally, anyone who wants to remove the patch can flash `D-UYKU-DONGUSU-FIX-KALDIR(UNINSTALL)-T113-LOS16-20261216.zip`.
 
 Apart from these two issues, **everything listed above works fully**.
 
