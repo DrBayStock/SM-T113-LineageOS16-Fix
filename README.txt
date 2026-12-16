@@ -16,8 +16,12 @@ FILES
   B2-DUZELTME(FIX)-T113-LOS16-FixPack-20261117.zip
        FIX: Fix pack flashed ON TOP OF B1. Turns B1 into the clean version.
   C-BEYAZ-EKRAN-FIX(WHITE-SCREEN-FIX)-T113-LOS16-20261216.zip
-       WHITE-SCREEN PATCH (2026-12-16, Wednesday): flash LAST, on top of A or B1+B2.
-       Can also be flashed over an existing install without wiping.
+       WHITE-SCREEN PATCH (2026-12-16, Wednesday): flash ON TOP OF A or B1+B2.
+  D-UYKU-DONGUSU-FIX(SLEEP-LOOP-FIX)-T113-LOS16-20261216.zip
+       SLEEP-LOOP PATCH (2026-12-16, Wednesday): flash AFTER C.
+  D-UYKU-DONGUSU-FIX-KALDIR(UNINSTALL)-T113-LOS16-20261216.zip
+       Removes the D patch (restores the original file).
+       C and D can also be flashed over an existing install without wiping.
   README.txt     - this file
   BENIOKU.txt    - Turkish description
 
@@ -29,15 +33,17 @@ INSTALLATION (TWRP)
   OPTION A - Clean ROM (easiest)
     1. Install: A-TEMIZ(CLEAN)-lineage-16.0-20260901-UNOFFICIAL-goyavewifi-T113FIX-20261117.zip
     2. Install: C-BEYAZ-EKRAN-FIX(WHITE-SCREEN-FIX)-T113-LOS16-20261216.zip
-    3. Optional: GApps (ARM, Android 9.0, pico/nano recommended)
-    4. Reboot System.
+    3. Install: D-UYKU-DONGUSU-FIX(SLEEP-LOOP-FIX)-T113-LOS16-20261216.zip
+    4. Optional: GApps (ARM, Android 9.0, pico/nano recommended)
+    5. Reboot System.
 
   OPTION B - Broken original + fix
     1. Install: B1-ORIJINAL-BOZUK(ORIGINAL-BROKEN)-lineage-16.0-20260901-UNOFFICIAL-goyavewifi.zip
     2. Install: B2-DUZELTME(FIX)-T113-LOS16-FixPack-20261117.zip
     3. Install: C-BEYAZ-EKRAN-FIX(WHITE-SCREEN-FIX)-T113-LOS16-20261216.zip
-    4. Optional: GApps (ARM, Android 9.0, pico/nano recommended)
-    5. Reboot System.
+    4. Install: D-UYKU-DONGUSU-FIX(SLEEP-LOOP-FIX)-T113-LOS16-20261216.zip
+    5. Optional: GApps (ARM, Android 9.0, pico/nano recommended)
+    6. Reboot System.
     (B2 can also be flashed over an existing B1 install without wiping.)
 
   - First boot takes a little longer (a 384 MB swap file is created, ~25 s).
@@ -120,17 +126,26 @@ KNOWN LIMITATIONS
   - The Wi-Fi radio listens to every beacon while asleep (old driver limitation).
 
 IMPORTANT NOTE (2026-12-16, Wednesday)
-  The v1.0 packages (A-TEMIZ and B1 + B2) have ONE ISSUE that showed up later:
-  after the tablet sits idle with the screen off for a long time (about 1 hour),
-  the screen turns completely white by itself and needs a reboot. It did not
-  appear in the first tests; it only showed up with longer use.
+  The v1.0 packages (A-TEMIZ and B1 + B2) have TWO ISSUES that showed up later.
+  Neither appeared in the first tests; both were noticed with longer use:
 
-  Apart from this, EVERYTHING LISTED ABOVE WORKS FULLY; this is the tablet's only
-  known issue.
+  1. WHITE SCREEN: after the tablet sits idle with the screen off for a long time
+     (about 1 hour), the screen turns completely white by itself and needs a reboot.
+     Fix: C-BEYAZ-EKRAN-FIX(WHITE-SCREEN-FIX)-T113-LOS16-20261216.zip
 
-  FIX: after installing A or B1 + B2, flash this file in TWRP:
-    C-BEYAZ-EKRAN-FIX(WHITE-SCREEN-FIX)-T113-LOS16-20261216.zip
-  It can also be flashed over an existing install without wiping. Once this patch
-  is installed, the issue is solved.
+  2. SLEEP LOOP: while the screen is off, Android sends an unnecessary sleep request
+     10 times per second in the background; this keeps the CPU busy for nothing and
+     delays the screen turning on.
+     Fix: D-UYKU-DONGUSU-FIX(SLEEP-LOOP-FIX)-T113-LOS16-20261216.zip
+     With this patch the sleep request is sent only once when the screen turns off,
+     and the screen turns on faster. In a measurement (screen off, Wi-Fi on,
+     unplugged, ~2 hours) the time the CPU stayed awake dropped from 32% to 28%;
+     no measurable difference in battery drain was seen.
+     To undo it: D-UYKU-DONGUSU-FIX-KALDIR(UNINSTALL)-T113-LOS16-20261216.zip
+
+  Apart from these two issues, EVERYTHING LISTED ABOVE WORKS FULLY.
+
+  INSTALLATION: after installing A or B1 + B2, flash C and then D in TWRP. They can
+  also be flashed over an existing install without wiping.
 
 Use at your own risk. Making a backup before installing is recommended.

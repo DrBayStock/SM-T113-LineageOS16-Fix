@@ -16,8 +16,12 @@ DOSYALAR
   B2-DUZELTME(FIX)-T113-LOS16-FixPack-20261117.zip
        DÜZELTME: B1'in ÜZERİNE kurulan düzeltme paketi. B1'i temiz hâle getirir.
   C-BEYAZ-EKRAN-FIX(WHITE-SCREEN-FIX)-T113-LOS16-20261216.zip
-       BEYAZ EKRAN YAMASI (16.12.2026, Çarşamba): A'nın veya B1+B2'nin ÜZERİNE en son kurulur.
-       Zaten kurulu bir sisteme silme yapmadan da kurulabilir.
+       BEYAZ EKRAN YAMASI (16.12.2026, Çarşamba): A'nın veya B1+B2'nin ÜZERİNE kurulur.
+  D-UYKU-DONGUSU-FIX(SLEEP-LOOP-FIX)-T113-LOS16-20261216.zip
+       UYKU DÖNGÜSÜ YAMASI (16.12.2026, Çarşamba): C'den SONRA kurulur.
+  D-UYKU-DONGUSU-FIX-KALDIR(UNINSTALL)-T113-LOS16-20261216.zip
+       D yamasını kaldırır (orijinal dosyayı geri yükler).
+       C ve D zaten kurulu bir sisteme silme yapmadan da kurulabilir.
   BENIOKU.txt    - bu dosya
   README.txt     - İngilizce açıklama
 
@@ -29,15 +33,17 @@ KURULUM (TWRP)
   SEÇENEK A - Temiz ROM (en kolayı)
     1. Install: A-TEMIZ(CLEAN)-lineage-16.0-20260901-UNOFFICIAL-goyavewifi-T113FIX-20261117.zip
     2. Install: C-BEYAZ-EKRAN-FIX(WHITE-SCREEN-FIX)-T113-LOS16-20261216.zip
-    3. İsteğe bağlı: GApps (ARM, Android 9.0, pico/nano önerilir)
-    4. Reboot System.
+    3. Install: D-UYKU-DONGUSU-FIX(SLEEP-LOOP-FIX)-T113-LOS16-20261216.zip
+    4. İsteğe bağlı: GApps (ARM, Android 9.0, pico/nano önerilir)
+    5. Reboot System.
 
   SEÇENEK B - Bozuk orijinal + düzeltme
     1. Install: B1-ORIJINAL-BOZUK(ORIGINAL-BROKEN)-lineage-16.0-20260901-UNOFFICIAL-goyavewifi.zip
     2. Install: B2-DUZELTME(FIX)-T113-LOS16-FixPack-20261117.zip
     3. Install: C-BEYAZ-EKRAN-FIX(WHITE-SCREEN-FIX)-T113-LOS16-20261216.zip
-    4. İsteğe bağlı: GApps (ARM, Android 9.0, pico/nano önerilir)
-    5. Reboot System.
+    4. Install: D-UYKU-DONGUSU-FIX(SLEEP-LOOP-FIX)-T113-LOS16-20261216.zip
+    5. İsteğe bağlı: GApps (ARM, Android 9.0, pico/nano önerilir)
+    6. Reboot System.
     (B2, zaten kurulu bir B1 sisteminin üzerine silmeden de kurulabilir.)
 
   - İlk açılış biraz uzun sürer (384 MB takas dosyası oluşturulur, ~25 sn).
@@ -116,17 +122,26 @@ BİLİNEN SINIRLAR
   - Wi-Fi radyosu uykuda her işaret sinyalini dinler (eski sürücü sınırı).
 
 ÖNEMLİ NOT (16.12.2026, Çarşamba)
-  v1.0 paketlerinde (A-TEMIZ ve B1 + B2) sonradan ortaya çıkan TEK BİR SORUN var:
-  tablet ekranı kapalı olarak uzun süre (yaklaşık 1 saat) boşta kalınca ekran
-  kendiliğinden bembeyaz oluyor ve yeniden başlatmak gerekiyor. Bu sorun ilk
-  testlerde görülmedi, daha uzun kullanımda ortaya çıktı.
+  v1.0 paketlerinde (A-TEMIZ ve B1 + B2) sonradan ortaya çıkan İKİ KONU var. İkisi
+  de ilk testlerde görülmedi, daha uzun kullanımda fark edildi:
 
-  Bu sorun dışında yukarıda listelenen HER ŞEY TAM OLARAK ÇALIŞIYOR; tabletin
-  bilinen tek sorunu budur.
+  1. BEYAZ EKRAN: Tablet ekranı kapalı olarak uzun süre (yaklaşık 1 saat) boşta
+     kalınca ekran kendiliğinden bembeyaz oluyor ve yeniden başlatmak gerekiyor.
+     Çözüm: C-BEYAZ-EKRAN-FIX(WHITE-SCREEN-FIX)-T113-LOS16-20261216.zip
 
-  ÇÖZÜM: A'yı veya B1 + B2'yi kurduktan sonra TWRP'den şu dosyayı kurun:
-    C-BEYAZ-EKRAN-FIX(WHITE-SCREEN-FIX)-T113-LOS16-20261216.zip
-  Zaten kurulu bir sisteme silme yapmadan da kurulabilir. Bu yama kurulunca
-  sorun çözülür.
+  2. UYKU DÖNGÜSÜ: Ekran kapalıyken Android arka planda saniyede 10 kez gereksiz
+     uyku isteği gönderiyor; bu, işlemciyi boşa çalıştırıyor ve ekranın
+     açılmasını geciktiriyor.
+     Çözüm: D-UYKU-DONGUSU-FIX(SLEEP-LOOP-FIX)-T113-LOS16-20261216.zip
+     Bu yama ile uyku isteği ekran kapanırken yalnızca bir kez gönderilir ve ekran
+     daha hızlı açılır. Ölçümde (ekran kapalı, Wi-Fi açık, şarjsız ~2 saat)
+     işlemcinin uyanık kaldığı süre %32'den %28'e düştü; pil tüketiminde
+     ölçülebilir bir fark görülmedi.
+     Geri almak için: D-UYKU-DONGUSU-FIX-KALDIR(UNINSTALL)-T113-LOS16-20261216.zip
+
+  Bu iki konu dışında yukarıda listelenen HER ŞEY TAM OLARAK ÇALIŞIYOR.
+
+  KURULUM: A'yı veya B1 + B2'yi kurduktan sonra TWRP'den önce C'yi, sonra D'yi
+  kurun. Zaten kurulu bir sisteme silme yapmadan da kurulabilir.
 
 Kullanım riski size aittir. Kurmadan önce yedek almanız önerilir.

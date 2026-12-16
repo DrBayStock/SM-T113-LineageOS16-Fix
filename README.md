@@ -19,7 +19,9 @@ Bu depo, `lineage-16.0-20260901-UNOFFICIAL-goyavewifi` ROM'u için düzeltmeler 
 | `A-TEMIZ(CLEAN)-...-T113FIX-20261117.zip` | **Temiz:** bütün düzeltmeleri hazır eklenmiş tam ROM. Tek başına kurulur. |
 | `B1-ORIJINAL-BOZUK(ORIGINAL-BROKEN)-...zip` | **Bozuk:** orijinal, değiştirilmemiş ROM. |
 | `B2-DUZELTME(FIX)-T113-LOS16-FixPack-20261117.zip` | **Düzeltme:** B1'in üzerine kurulan yama (10 MB). |
-| `C-BEYAZ-EKRAN-FIX(WHITE-SCREEN-FIX)-T113-LOS16-20261216.zip` | **Beyaz ekran yaması (16.12.2026, Çarşamba):** A'nın veya B1+B2'nin üzerine en son kurulur (3 KB). |
+| `C-BEYAZ-EKRAN-FIX(WHITE-SCREEN-FIX)-T113-LOS16-20261216.zip` | **Beyaz ekran yaması (16.12.2026, Çarşamba):** A'nın veya B1+B2'nin üzerine kurulur (3 KB). |
+| `D-UYKU-DONGUSU-FIX(SLEEP-LOOP-FIX)-T113-LOS16-20261216.zip` | **Uyku döngüsü yaması (16.12.2026, Çarşamba):** C'den sonra kurulur (6 KB). |
+| `D-UYKU-DONGUSU-FIX-KALDIR(UNINSTALL)-T113-LOS16-20261216.zip` | D yamasını kaldırır (orijinal dosyayı geri yükler). |
 
 A ile "B1 + B2" aynı sonucu verir.
 
@@ -27,10 +29,10 @@ A ile "B1 + B2" aynı sonucu verir.
 
 Önce: **Wipe > Advanced Wipe** → System, Data, Cache, Dalvik
 
-- **Seçenek A:** `A-TEMIZ` → `C-BEYAZ-EKRAN-FIX` → (isteğe bağlı GApps) → Reboot
-- **Seçenek B:** `B1-ORIJINAL-BOZUK` → `B2-DUZELTME` → `C-BEYAZ-EKRAN-FIX` → (isteğe bağlı GApps) → Reboot
+- **Seçenek A:** `A-TEMIZ` → `C-BEYAZ-EKRAN-FIX` → `D-UYKU-DONGUSU-FIX` → (isteğe bağlı GApps) → Reboot
+- **Seçenek B:** `B1-ORIJINAL-BOZUK` → `B2-DUZELTME` → `C-BEYAZ-EKRAN-FIX` → `D-UYKU-DONGUSU-FIX` → (isteğe bağlı GApps) → Reboot
 
-Zaten kurulu bir sisteme `C-BEYAZ-EKRAN-FIX` silme yapmadan, tek başına da kurulabilir.
+Zaten kurulu bir sisteme `C-BEYAZ-EKRAN-FIX` ve `D-UYKU-DONGUSU-FIX` silme yapmadan da kurulabilir.
 
 GApps: ARM, Android 9.0, pico/nano önerilir. TWRP'de "Zip signature verification" kapalı olmalı. İlk açılış ~25 sn uzun sürer.
 
@@ -50,11 +52,14 @@ Ayrıntılar: [BENIOKU.txt](BENIOKU.txt)
 
 ### ⚠️ Önemli not (16.12.2026, Çarşamba)
 
-v1.0 paketlerinde (**A-TEMIZ** ve **B1 + B2**) sonradan ortaya çıkan **tek bir sorun** var: tablet ekranı kapalı olarak uzun süre (yaklaşık 1 saat) boşta kalınca ekran kendiliğinden bembeyaz oluyor ve yeniden başlatmak gerekiyor. Bu sorun ilk testlerde görülmedi, daha uzun kullanımda ortaya çıktı.
+v1.0 paketlerinde (**A-TEMIZ** ve **B1 + B2**) sonradan ortaya çıkan **iki konu** var. İkisi de ilk testlerde görülmedi, daha uzun kullanımda fark edildi:
 
-Bu sorun dışında yukarıda listelenen **her şey tam olarak çalışıyor**; tabletin bilinen tek sorunu budur.
+1. **Beyaz ekran:** Tablet ekranı kapalı olarak uzun süre (yaklaşık 1 saat) boşta kalınca ekran kendiliğinden bembeyaz oluyor ve yeniden başlatmak gerekiyor. → Çözüm: `C-BEYAZ-EKRAN-FIX(WHITE-SCREEN-FIX)-T113-LOS16-20261216.zip`
+2. **Uyku döngüsü:** Ekran kapalıyken Android arka planda saniyede 10 kez gereksiz uyku isteği gönderiyor; bu, işlemciyi boşa çalıştırıyor ve ekranın açılmasını geciktiriyor. → Çözüm: `D-UYKU-DONGUSU-FIX(SLEEP-LOOP-FIX)-T113-LOS16-20261216.zip`. Bu yama ile uyku isteği ekran kapanırken yalnızca bir kez gönderilir ve ekran daha hızlı açılır. Ölçümde (ekran kapalı, Wi-Fi açık, şarjsız ~2 saat) işlemcinin uyanık kaldığı süre %32'den %28'e düştü; pil tüketiminde ölçülebilir bir fark görülmedi. Geri almak için `D-UYKU-DONGUSU-FIX-KALDIR(UNINSTALL)-T113-LOS16-20261216.zip` kurulabilir.
 
-**Çözüm:** A'yı veya B1 + B2'yi kurduktan sonra TWRP'den `C-BEYAZ-EKRAN-FIX(WHITE-SCREEN-FIX)-T113-LOS16-20261216.zip` dosyasını kurun. Zaten kurulu bir sisteme silme yapmadan da kurulabilir. Bu yama kurulunca sorun çözülür.
+Bu iki konu dışında yukarıda listelenen **her şey tam olarak çalışıyor**.
+
+**Kurulum:** A'yı veya B1 + B2'yi kurduktan sonra TWRP'den önce C'yi, sonra D'yi kurun. Zaten kurulu bir sisteme silme yapmadan da kurulabilir.
 
 ---
 
@@ -69,7 +74,9 @@ This repository contains fixes for the `lineage-16.0-20260901-UNOFFICIAL-goyavew
 | `A-TEMIZ(CLEAN)-...-T113FIX-20261117.zip` | **Clean:** full ROM with all fixes built in. Install it on its own. |
 | `B1-ORIJINAL-BOZUK(ORIGINAL-BROKEN)-...zip` | **Broken:** the original, unmodified ROM. |
 | `B2-DUZELTME(FIX)-T113-LOS16-FixPack-20261117.zip` | **Fix:** patch flashed on top of B1 (10 MB). |
-| `C-BEYAZ-EKRAN-FIX(WHITE-SCREEN-FIX)-T113-LOS16-20261216.zip` | **White-screen patch (2026-12-16, Wednesday):** flash last, on top of A or B1+B2 (3 KB). |
+| `C-BEYAZ-EKRAN-FIX(WHITE-SCREEN-FIX)-T113-LOS16-20261216.zip` | **White-screen patch (2026-12-16, Wednesday):** flash on top of A or B1+B2 (3 KB). |
+| `D-UYKU-DONGUSU-FIX(SLEEP-LOOP-FIX)-T113-LOS16-20261216.zip` | **Sleep-loop patch (2026-12-16, Wednesday):** flash after C (6 KB). |
+| `D-UYKU-DONGUSU-FIX-KALDIR(UNINSTALL)-T113-LOS16-20261216.zip` | Removes the D patch (restores the original file). |
 
 A and "B1 + B2" give the same result.
 
@@ -77,10 +84,10 @@ A and "B1 + B2" give the same result.
 
 First: **Wipe > Advanced Wipe** → System, Data, Cache, Dalvik
 
-- **Option A:** `A-TEMIZ` → `C-BEYAZ-EKRAN-FIX` → (optional GApps) → Reboot
-- **Option B:** `B1-ORIJINAL-BOZUK` → `B2-DUZELTME` → `C-BEYAZ-EKRAN-FIX` → (optional GApps) → Reboot
+- **Option A:** `A-TEMIZ` → `C-BEYAZ-EKRAN-FIX` → `D-UYKU-DONGUSU-FIX` → (optional GApps) → Reboot
+- **Option B:** `B1-ORIJINAL-BOZUK` → `B2-DUZELTME` → `C-BEYAZ-EKRAN-FIX` → `D-UYKU-DONGUSU-FIX` → (optional GApps) → Reboot
 
-`C-BEYAZ-EKRAN-FIX` can also be flashed on its own over an existing install, without wiping.
+`C-BEYAZ-EKRAN-FIX` and `D-UYKU-DONGUSU-FIX` can also be flashed over an existing install, without wiping.
 
 GApps: ARM, Android 9.0, pico/nano recommended. "Zip signature verification" must be off in TWRP. First boot takes ~25 s longer.
 
@@ -100,8 +107,11 @@ Details: [README.txt](README.txt)
 
 ### ⚠️ Important note (2026-12-16, Wednesday)
 
-The v1.0 packages (**A-TEMIZ** and **B1 + B2**) have **one issue** that showed up later: after the tablet sits idle with the screen off for a long time (about 1 hour), the screen turns completely white by itself and needs a reboot. It did not appear in the first tests; it only showed up with longer use.
+The v1.0 packages (**A-TEMIZ** and **B1 + B2**) have **two issues** that showed up later. Neither appeared in the first tests; both were noticed with longer use:
 
-Apart from this, **everything listed above works fully**; this is the tablet's only known issue.
+1. **White screen:** after the tablet sits idle with the screen off for a long time (about 1 hour), the screen turns completely white by itself and needs a reboot. → Fix: `C-BEYAZ-EKRAN-FIX(WHITE-SCREEN-FIX)-T113-LOS16-20261216.zip`
+2. **Sleep loop:** while the screen is off, Android sends an unnecessary sleep request 10 times per second in the background; this keeps the CPU busy for nothing and delays the screen turning on. → Fix: `D-UYKU-DONGUSU-FIX(SLEEP-LOOP-FIX)-T113-LOS16-20261216.zip`. With this patch the sleep request is sent only once when the screen turns off, and the screen turns on faster. In a measurement (screen off, Wi-Fi on, unplugged, ~2 hours) the time the CPU stayed awake dropped from 32% to 28%; no measurable difference in battery drain was seen. To undo it, flash `D-UYKU-DONGUSU-FIX-KALDIR(UNINSTALL)-T113-LOS16-20261216.zip`.
 
-**Fix:** after installing A or B1 + B2, flash `C-BEYAZ-EKRAN-FIX(WHITE-SCREEN-FIX)-T113-LOS16-20261216.zip` in TWRP. It can also be flashed over an existing install without wiping. Once this patch is installed, the issue is solved.
+Apart from these two issues, **everything listed above works fully**.
+
+**Installation:** after installing A or B1 + B2, flash C and then D in TWRP. They can also be flashed over an existing install without wiping.
